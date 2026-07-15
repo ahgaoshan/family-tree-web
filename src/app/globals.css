@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* 明模式 — 宣纸白底 + 墨黑文字 */
+    --background: 40 33% 94%; /* 宣纸白 #F5F0E8 */
+    --foreground: 240 30% 14%; /* 墨黑 #1A1A2E */
+
+    --card: 40 25% 97%; /* 云白 #FAFAF5 */
+    --card-foreground: 240 30% 14%;
+
+    --popover: 40 25% 97%;
+    --popover-foreground: 240 30% 14%;
+
+    --primary: 14 100% 27%; /* 朱红 #8B2500 */
+    --primary-foreground: 40 33% 96%;
+
+    --secondary: 30 58% 46%; /* 古铜 #B87333 */
+    --secondary-foreground: 40 33% 96%;
+
+    --muted: 40 20% 88%;
+    --muted-foreground: 240 5% 40%; /* 灰烬 #6B7280 */
+
+    --accent: 45 65% 52%; /* 金色 #D4AF37 */
+    --accent-foreground: 240 30% 14%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 40 33% 96%;
+
+    --border: 30 30% 75%;
+    --input: 40 20% 90%;
+    --ring: 14 100% 27%;
+
+    --radius: 0.25rem; /* 4px 圆角 */
+  }
+
+  .dark {
+    /* 暗模式 — 墨色底 + 云白文字 */
+    --background: 240 33% 7%; /* 墨色深底 #0F0F1A */
+    --foreground: 40 25% 97%; /* 云白 #FAFAF5 */
+
+    --card: 240 30% 14%; /* 墨色卡片 #1A1A2E */
+    --card-foreground: 40 25% 97%;
+
+    --popover: 240 30% 14%;
+    --popover-foreground: 40 25% 97%;
+
+    --primary: 14 100% 33%; /* 朱红亮色 */
+    --primary-foreground: 40 33% 96%;
+
+    --secondary: 30 58% 46%; /* 古铜 */
+    --secondary-foreground: 40 33% 96%;
+
+    --muted: 240 25% 18%; /* 深色边框 #2A2A3E */
+    --muted-foreground: 40 10% 65%;
+
+    --accent: 45 65% 52%; /* 金色 */
+    --accent-foreground: 240 30% 14%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 40 33% 96%;
+
+    --border: 240 25% 20%;
+    --input: 240 25% 18%;
+    --ring: 14 100% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background-image: theme("backgroundImage.rice-paper-texture");
+    background-repeat: repeat;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  /* 回纹边框装饰 */
+  .border-greek-key {
+    border-style: double;
+    border-width: 4px;
+    border-color: hsl(var(--secondary));
+  }
+
+  /* 竖排标题装饰条 */
+  .vertical-title {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    @apply font-brush;
+  }
+
+  /* 宣纸卡片 */
+  .paper-card {
+    @apply bg-card text-card-foreground rounded-md shadow-sm;
+    background-image: theme("backgroundImage.rice-paper-texture");
+  }
+
+  /* 朱红按钮 */
+  .btn-vermilion {
+    @apply bg-primary text-primary-foreground hover:bg-vermilion-light rounded-md px-4 py-2 transition-colors;
+  }
+
+  /* 3D 翻书效果 */
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+  /* 移动端表格转卡片布局 */
+  .responsive-table {
+    display: block;
+  }
+  .responsive-table thead,
+  .responsive-table tbody,
+  .responsive-table tr,
+  .responsive-table th,
+  .responsive-table td {
+    display: block;
+  }
+  .responsive-table thead {
+    display: none;
+  }
+  .responsive-table tr {
+    @apply mb-3 p-3 border border-border rounded-md bg-card;
+  }
+  .responsive-table td {
+    @apply py-1 text-sm;
+    display: flex;
+    justify-content: space-between;
+  }
+  .responsive-table td::before {
+    content: attr(data-label);
+    @apply font-serif text-muted-foreground mr-2;
+  }
+}
+
+/* 触摸优化 */
+@media (max-width: 1024px) {
+  .react-flow {
+    touch-action: pan-x pan-y;
+  }
+}
+
+/* 平板适配 */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .paper-card {
+    padding: 1rem;
+  }
+}
