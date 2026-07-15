@@ -34,10 +34,12 @@ export async function getCurrentFamily(): Promise<FamilyRow | null> {
 
   if (!membership) return null;
 
+  const familyId = (membership as { family_id: string }).family_id;
+
   const { data: family } = await supabase
     .from("families")
     .select("*")
-    .eq("id", membership.family_id)
+    .eq("id", familyId)
     .maybeSingle();
 
   return family;
@@ -62,7 +64,7 @@ export async function getCurrentUserRole(
     .eq("user_id", user.id)
     .maybeSingle();
 
-  return data?.role ?? null;
+  return (data as { role: "admin" | "editor" | "viewer" } | null)?.role ?? null;
 }
 
 // ============== 成员 ==============
@@ -179,12 +181,12 @@ export async function createMember(
   input: MemberInsert
 ): Promise<MemberRow> {
   const supabase = createClient();
-  const { data, error } = await supabase
-    .from("members")
-    .insert(input)
-    .select()
-    .single();
+  const { data, error } = await (supabase
+    .from("members") as unknown as {
+    insert: (rows: unknown) => { select: () => { single: () => Promise<{ data: MemberRow | null; error: { message: string } | null }> } };
+  }).insert(input).select().single();
   if (error) throw new Error(`新增成员失败：${error.message}`);
+  if (!data) throw new Error("新增成员失败：未返回数据");
   return data;
 }
 
@@ -196,13 +198,12 @@ export async function updateMember(
   patch: MemberUpdate
 ): Promise<MemberRow> {
   const supabase = createClient();
-  const { data, error } = await supabase
-    .from("members")
-    .update(patch)
-    .eq("id", memberId)
-    .select()
-    .single();
+  const { data, error } = await (supabase
+    .from("members") as unknown as {
+    update: (values: unknown) => { eq: (col: string, val: string) => { select: () => { single: () => Promise<{ data: MemberRow | null; error: { message: string } | null }> } } };
+  }).update(patch).eq("id", memberId).select().single();
   if (error) throw new Error(`更新成员失败：${error.message}`);
+  if (!data) throw new Error("更新成员失败：未返回数据");
   return data;
 }
 
@@ -280,12 +281,12 @@ export async function createRelation(
   input: RelationInsert
 ): Promise<RelationRow> {
   const supabase = createClient();
-  const { data, error } = await supabase
-    .from("relations")
-    .insert(input)
-    .select()
-    .single();
+  const { data, error } = await (supabase
+    .from("relations") as unknown as {
+    insert: (rows: unknown) => { select: () => { single: () => Promise<{ data: RelationRow | null; error: { message: string } | null }> } };
+  }).insert(input).select().single();
   if (error) throw new Error(`新增关系失败：${error.message}`);
+  if (!data) throw new Error("新增关系失败：未返回数据");
   return data;
 }
 
@@ -315,7 +316,7 @@ export async function listBranches(familyId: string): Promise<string[]> {
     .not("branch", "is", null);
   if (error) throw new Error(`加载分支失败：${error.message}`);
   const set = new Set<string>();
-  (data ?? []).forEach((row) => {
+  ((data as { branch: string | null }[] | null) ?? []).forEach((row) => {
     if (row.branch) set.add(row.branch);
   });
   return Array.from(set);
@@ -335,7 +336,7 @@ export async function listGenerationChars(
     .not("generation_char", "is", null);
   if (error) throw new Error(`加载字辈失败：${error.message}`);
   const set = new Set<string>();
-  (data ?? []).forEach((row) => {
+  ((data as { generation_char: string | null }[] | null) ?? []).forEach((row) => {
     if (row.generation_char) set.add(row.generation_char);
   });
   return Array.from(set);

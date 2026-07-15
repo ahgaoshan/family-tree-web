@@ -1,6 +1,6 @@
 // Slate.js 配置：自定义元素类型、序列化、纯文本提取
 
-import type { Descendant, Element, Text } from "slate";
+import type { Descendant } from "slate";
 
 // ============== 类型定义 ==============
 
@@ -14,15 +14,18 @@ export type CustomElementType =
   | "bulleted-list"
   | "list-item";
 
-export interface CustomElement extends Element {
+export interface CustomElement {
   type: CustomElementType;
   children: CustomNode[];
+  [key: string]: unknown;
 }
 
-export interface CustomText extends Text {
+export interface CustomText {
+  text: string;
   bold?: boolean;
   italic?: boolean;
   underline?: boolean;
+  [key: string]: unknown;
 }
 
 export type CustomNode = CustomElement | CustomText;
@@ -47,7 +50,7 @@ export function serializeToHtml(nodes: CustomNode[]): string {
 
 function serializeNodeToHtml(node: CustomNode): string {
   if ("text" in node) {
-    let text = escapeHtml(node.text);
+    let text = escapeHtml(node.text as string);
     if (node.bold) text = `<strong>${text}</strong>`;
     if (node.italic) text = `<em>${text}</em>`;
     if (node.underline) text = `<u>${text}</u>`;
@@ -90,7 +93,7 @@ export function serializeToPlain(nodes: CustomNode[]): string {
 
 function serializeNodeToPlain(node: CustomNode): string {
   if ("text" in node) {
-    return node.text;
+    return node.text as string;
   }
   const children = node.children.map(serializeNodeToPlain).join("");
   // 在块级元素后添加换行

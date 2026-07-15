@@ -8,7 +8,7 @@ import { GenderPieChart } from "@/components/statistics/GenderPieChart";
 import { GenerationTrend } from "@/components/statistics/GenerationTrend";
 import { AgeDistribution } from "@/components/statistics/AgeDistribution";
 import { GenerationCharStats } from "@/components/statistics/GenerationCharStats";
-import { useFamily } from "@/app/family-tree/layout";
+import { useFamily } from "@/app/family-tree/family-context";
 import { listMembers } from "@/lib/supabase/queries";
 import {
   computePopulationStats,

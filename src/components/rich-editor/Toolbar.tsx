@@ -61,7 +61,7 @@ const BLOCK_TYPES: {
 
 function isBlockActive(editor: Editor, type: CustomElementType): boolean {
   const [match] = Editor.nodes(editor, {
-    match: (n) => n.type === type,
+    match: (n) => !Editor.isEditor(n) && "type" in n && (n as { type: unknown }).type === type,
   });
   return !!match;
 }
@@ -88,9 +88,11 @@ export function Toolbar({ editor }: ToolbarProps) {
     // 切换列表时，先取消现有列表包裹
     if (isList) {
       Transforms.unwrapNodes(editor, {
-        match: (n) =>
-          !Editor.isEditor(n) &&
-          (n.type === "numbered-list" || n.type === "bulleted-list"),
+        match: (n) => {
+          if (Editor.isEditor(n) || !("type" in n)) return false;
+          const t = (n as { type: unknown }).type;
+          return t === "numbered-list" || t === "bulleted-list";
+        },
         split: true,
       });
     }

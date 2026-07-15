@@ -8,8 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { useFamily } from "@/app/family-tree/layout";
-import type { Database } from "@/types/database";
+import { useFamily } from "@/app/family-tree/family-context";
+import type { Database, DocType } from "@/types/database";
 
 type DocumentRow = Database["public"]["Tables"]["family_documents"]["Row"];
 
@@ -70,7 +70,13 @@ export default function DocumentsPage() {
   const [saveError, setSaveError] = React.useState<string | null>(null);
 
   // 新建文档表单
-  const [formData, setFormData] = React.useState({
+  const [formData, setFormData] = React.useState<{
+    title: string;
+    content: string;
+    doc_type: DocType;
+    author: string;
+    source: string;
+  }>({
     title: "",
     content: "",
     doc_type: "story",
@@ -172,38 +178,37 @@ export default function DocumentsPage() {
       const supabase = createClient();
 
       if (isCreating) {
-        const { data, error: insertError } = await supabase
-          .from("family_documents")
-          .insert({
-            family_id: family.id,
-            title: formData.title,
-            content: formData.content,
-            doc_type: formData.doc_type,
-            author: formData.author || null,
-            source: formData.source || null,
-          })
-          .select()
-          .single();
+        const insertPayload = {
+          family_id: family.id,
+          title: formData.title,
+          content: formData.content,
+          doc_type: formData.doc_type,
+          author: formData.author || null,
+          source: formData.source || null,
+        };
+        const { data, error: insertError } = await (supabase
+          .from("family_documents") as unknown as {
+          insert: (rows: unknown[]) => { select: () => { single: () => Promise<{ data: DocumentRow | null; error: unknown }> } };
+        }).insert([insertPayload]).select().single();
 
         if (insertError) throw insertError;
-        setDocuments([data, ...documents]);
+        if (data) setDocuments([data, ...documents]);
       } else if (editingDoc) {
-        const { data, error: updateError } = await supabase
-          .from("family_documents")
-          .update({
-            title: formData.title,
-            content: formData.content,
-            doc_type: formData.doc_type,
-            author: formData.author || null,
-            source: formData.source || null,
-            updated_at: new Date().toISOString(),
-          })
-          .eq("id", editingDoc.id)
-          .select()
-          .single();
+        const updatePayload = {
+          title: formData.title,
+          content: formData.content,
+          doc_type: formData.doc_type,
+          author: formData.author || null,
+          source: formData.source || null,
+          updated_at: new Date().toISOString(),
+        };
+        const { data, error: updateError } = await (supabase
+          .from("family_documents") as unknown as {
+          update: (values: unknown) => { eq: (col: string, val: string) => { select: () => { single: () => Promise<{ data: DocumentRow | null; error: unknown }> } } };
+        }).update(updatePayload).eq("id", editingDoc.id).select().single();
 
         if (updateError) throw updateError;
-        setDocuments(documents.map((d) => (d.id === data.id ? data : d)));
+        if (data) setDocuments(documents.map((d) => (d.id === data.id ? data : d)));
       }
 
       handleCancel();
@@ -305,7 +310,7 @@ export default function DocumentsPage() {
               <select
                 className="mt-1 w-full h-10 px-3 rounded-md border border-input bg-background text-sm"
                 value={formData.doc_type}
-                onChange={(e) => setFormData({ ...formData, doc_type: e.target.value })}
+                onChange={(e) => setFormData({ ...formData, doc_type: e.target.value as DocType })}
               >
                 {DOC_TYPES.map((t) => (
                   <option key={t.value} value={t.value}>

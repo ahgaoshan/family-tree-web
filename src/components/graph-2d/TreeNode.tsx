@@ -16,9 +16,10 @@ export interface TreeNodeData {
   member: MemberRow;
   width: number;
   height: number;
+  [key: string]: unknown;
 }
 
-interface TreeNodeProps extends NodeProps {
+interface TreeNodeProps extends Omit<NodeProps, "data"> {
   data: TreeNodeData;
   /** 是否在高亮路径上 */
   isHighlighted?: boolean;

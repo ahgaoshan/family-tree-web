@@ -10,7 +10,7 @@ import { RelationList } from "@/components/member/RelationList";
 import { BiographySection } from "@/components/member/BiographySection";
 import { BookPage3D } from "@/components/living-book/BookPage3D";
 import { BookPageCard } from "@/components/living-book/BookPageCard";
-import { useFamily } from "@/app/family-tree/layout";
+import { useFamily } from "@/app/family-tree/family-context";
 import { getMember, listMembers } from "@/lib/supabase/queries";
 import type { Database } from "@/types/database";
 

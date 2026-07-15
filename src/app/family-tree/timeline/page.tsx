@@ -4,7 +4,7 @@ import * as React from "react";
 import { Clock } from "lucide-react";
 
 import { HistoryTimeline } from "@/components/timeline/HistoryTimeline";
-import { useFamily } from "@/app/family-tree/layout";
+import { useFamily } from "@/app/family-tree/family-context";
 import { listMembers } from "@/lib/supabase/queries";
 import type { Database } from "@/types/database";
 

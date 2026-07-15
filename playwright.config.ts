@@ -15,7 +15,7 @@ export default defineConfig({
     baseURL: "http://localhost:3000",
     trace: "on-first-retry",
     locale: "zh-CN",
-    timezone: "Asia/Shanghai",
+    timezoneId: "Asia/Shanghai",
   },
   projects: [
     {

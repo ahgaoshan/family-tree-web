@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { gsap } from "gsap";
-import { Pause, Play, RotateCcw, X, FastForward, Slow } from "lucide-react";
+import { Pause, Play, RotateCcw, X, FastForward, Snail } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -24,7 +24,7 @@ interface ReadingModeProps {
 }
 
 const SPEED_OPTIONS = [
-  { value: 0.5, label: "慢", icon: Slow },
+  { value: 0.5, label: "慢", icon: Snail },
   { value: 1, label: "常", icon: Play },
   { value: 2, label: "快", icon: FastForward },
 ];

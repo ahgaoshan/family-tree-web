@@ -15,7 +15,7 @@ import { MemberForm, type MemberFormValues } from "@/components/member/MemberFor
 import { MemberList } from "@/components/member/MemberList";
 import { MemberSearch } from "@/components/member/MemberSearch";
 import { DeleteMemberDialog } from "@/components/member/DeleteMemberDialog";
-import { useFamily } from "@/app/family-tree/layout";
+import { useFamily } from "@/app/family-tree/family-context";
 import {
   createMember,
   deleteMember,

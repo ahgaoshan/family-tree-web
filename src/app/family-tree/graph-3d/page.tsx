@@ -4,7 +4,7 @@ import * as React from "react";
 import { Box } from "lucide-react";
 
 import { ForceGraph3DWrapper } from "@/components/graph-3d/ForceGraph3DWrapper";
-import { useFamily } from "@/app/family-tree/layout";
+import { useFamily } from "@/app/family-tree/family-context";
 import { listMembers, listRelations } from "@/lib/supabase/queries";
 import type { Database } from "@/types/database";
 

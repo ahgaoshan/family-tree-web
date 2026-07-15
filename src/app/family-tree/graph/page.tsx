@@ -5,7 +5,7 @@ import { Network, Users, Camera, Loader2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { FamilyTreeCanvas } from "@/components/graph-2d/FamilyTreeCanvas";
-import { useFamily } from "@/app/family-tree/layout";
+import { useFamily } from "@/app/family-tree/family-context";
 import { listMembers, listRelations } from "@/lib/supabase/queries";
 import { exportFamilyTree } from "@/lib/import-export/image-exporter";
 import type { Database } from "@/types/database";

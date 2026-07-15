@@ -73,7 +73,7 @@ export interface Database {
           theme?: Record<string, unknown>;
           created_by?: string | null;
         };
-        Update: Partial<Tables<"families">["Insert"]>;
+        Update: Partial<Database["public"]["Tables"]["families"]["Insert"]>;
       };
       members: {
         Row: {
@@ -138,7 +138,7 @@ export interface Database {
           sort_order?: number;
           metadata?: Record<string, unknown>;
         };
-        Update: Partial<Tables<"members">["Insert"]>;
+        Update: Partial<Database["public"]["Tables"]["members"]["Insert"]>;
       };
       relations: {
         Row: {
@@ -164,7 +164,7 @@ export interface Database {
           notes?: string | null;
           is_primary?: boolean;
         };
-        Update: Partial<Tables<"relations">["Insert"]>;
+        Update: Partial<Database["public"]["Tables"]["relations"]["Insert"]>;
       };
       family_events: {
         Row: {
@@ -196,7 +196,7 @@ export interface Database {
           image_url?: string | null;
           sort_order?: number;
         };
-        Update: Partial<Tables<"family_events">["Insert"]>;
+        Update: Partial<Database["public"]["Tables"]["family_events"]["Insert"]>;
       };
       family_documents: {
         Row: {
@@ -219,7 +219,7 @@ export interface Database {
           author?: string | null;
           source?: string | null;
         };
-        Update: Partial<Tables<"family_documents">["Insert"]>;
+        Update: Partial<Database["public"]["Tables"]["family_documents"]["Insert"]>;
       };
       family_albums: {
         Row: {
@@ -245,7 +245,7 @@ export interface Database {
           taken_year_display?: string | null;
           sort_order?: number;
         };
-        Update: Partial<Tables<"family_albums">["Insert"]>;
+        Update: Partial<Database["public"]["Tables"]["family_albums"]["Insert"]>;
       };
       family_memberships: {
         Row: {
@@ -261,7 +261,7 @@ export interface Database {
           user_id: string;
           role?: MembershipRole;
         };
-        Update: Partial<Tables<"family_memberships">["Insert"]>;
+        Update: Partial<Database["public"]["Tables"]["family_memberships"]["Insert"]>;
       };
     };
     Views: Record<string, never>;

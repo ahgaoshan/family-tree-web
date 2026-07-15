@@ -7,7 +7,7 @@ import { Search, Filter, X, User, MapPin, Calendar, Award } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { useFamily } from "@/app/family-tree/layout";
+import { useFamily } from "@/app/family-tree/family-context";
 import { listMembers } from "@/lib/supabase/queries";
 import { cn } from "@/lib/utils";
 import type { Database } from "@/types/database";

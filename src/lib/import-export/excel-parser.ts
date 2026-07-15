@@ -135,7 +135,7 @@ function parseRowToMember(
   rowNum: number,
   warnings: string[]
 ): MemberInsert | null {
-  const member: MemberInsert = { family_id: familyId };
+  const member: MemberInsert = { family_id: familyId, name: "" };
 
   // 遍历字段映射
   for (const [excelHeader, dbField] of Object.entries(FIELD_MAP)) {

@@ -4,7 +4,7 @@ import * as React from "react";
 import { Route, Save } from "lucide-react";
 
 import { MigrationMap, type MigrationPoint } from "@/components/intro/MigrationMap";
-import { useFamily } from "@/app/family-tree/layout";
+import { useFamily } from "@/app/family-tree/family-context";
 import { Button } from "@/components/ui/button";
 import type { Database } from "@/types/database";
 
@@ -56,15 +56,15 @@ export default function MigrationPage() {
     try {
       const { createClient } = await import("@/lib/supabase/client");
       const supabase = createClient();
-      const { error: updateError } = await supabase
-        .from("families")
-        .update({
-          migration_route: points as any,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("id", family.id);
+      const { error: updateError } = await (supabase
+        .from("families") as unknown as {
+        update: (values: unknown) => { eq: (col: string, val: string) => Promise<{ error: unknown }> };
+      }).update({
+        migration_route: points,
+        updated_at: new Date().toISOString(),
+      }).eq("id", family.id);
 
-      if (updateError) throw updateError;
+      if (updateError) throw new Error((updateError as { message?: string }).message ?? String(updateError));
       await refresh();
       setSaveMessage("迁徙路线已保存");
       setTimeout(() => setSaveMessage(null), 3000);

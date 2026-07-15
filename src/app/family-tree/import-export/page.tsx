@@ -14,7 +14,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { useFamily } from "@/app/family-tree/layout";
+import { useFamily } from "@/app/family-tree/family-context";
 import { listMembers } from "@/lib/supabase/queries";
 import { parseExcelFile, generateTemplate } from "@/lib/import-export/excel-parser";
 import { parseCSVFile } from "@/lib/import-export/csv-parser";
@@ -96,13 +96,13 @@ export default function ImportExportPage() {
       const batchSize = 50;
       for (let i = 0; i < parseResult.members.length; i += batchSize) {
         const batch = parseResult.members.slice(i, i + batchSize);
-        const { data, error: insertError } = await supabase
-          .from("members")
-          .insert(batch)
-          .select();
+        const { data, error: insertError } = await (supabase
+          .from("members") as unknown as {
+          insert: (rows: unknown[]) => { select: () => Promise<{ data: MemberRow[] | null; error: unknown }> };
+        }).insert(batch as unknown[]).select();
 
         if (insertError) {
-          errors.push(`第 ${i + 1}-${i + batch.length} 行导入失败: ${insertError.message}`);
+          errors.push(`第 ${i + 1}-${i + batch.length} 行导入失败: ${(insertError as { message?: string }).message ?? String(insertError)}`);
         } else {
           successCount += data?.length ?? 0;
         }

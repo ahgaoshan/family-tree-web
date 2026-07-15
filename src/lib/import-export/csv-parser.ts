@@ -144,7 +144,7 @@ function parseRowToMember(
   rowNum: number,
   warnings: string[]
 ): MemberInsert | null {
-  const member: MemberInsert = { family_id: familyId };
+  const member: MemberInsert = { family_id: familyId, name: "" };
 
   for (const [csvHeader, dbField] of Object.entries(FIELD_MAP)) {
     const value = row[csvHeader];

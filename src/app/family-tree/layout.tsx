@@ -12,26 +12,9 @@ import {
   getCurrentUserRole,
 } from "@/lib/supabase/queries";
 import type { Database } from "@/types/database";
+import { FamilyContext } from "./family-context";
 
 type FamilyRow = Database["public"]["Tables"]["families"]["Row"];
-
-interface FamilyContextValue {
-  family: FamilyRow | null;
-  role: "admin" | "editor" | "viewer" | null;
-  loading: boolean;
-  refresh: () => Promise<void>;
-}
-
-const FamilyContext = React.createContext<FamilyContextValue>({
-  family: null,
-  role: null,
-  loading: true,
-  refresh: async () => {},
-});
-
-export function useFamily() {
-  return React.useContext(FamilyContext);
-}
 
 export default function FamilyTreeLayout({
   children,

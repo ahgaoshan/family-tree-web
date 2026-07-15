@@ -159,7 +159,7 @@ export function BiographyEditor({
         </div>
       </div>
 
-      <Slate editor={editor} value={value} onChange={handleChange}>
+      <Slate editor={editor} initialValue={value} onChange={handleChange}>
         <Toolbar editor={editor} />
         <div className="border border-border rounded-b-md bg-background">
           <Editable
